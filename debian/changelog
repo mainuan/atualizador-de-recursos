@@ -1,3 +1,14 @@
+mainuan-atualizador-recursos (0.5.0) resolute; urgency=medium
+
+  * --check sai do autostart do KDE e passa a ser iniciado pelo temporizador
+    de usuário mainuan-recursos-check.timer, de 10 a 20 minutos após o login.
+    Antes, o processo carregava o Qt e a janela no login e esperava 60
+    segundos parado (cerca de 63 MiB disputando memória com a sessão).
+  * O arquivo /etc/xdg/autostart/mainuan-recursos.desktop é removido na
+    atualização.
+
+ -- ruscher <rruscher@gmail.com>  Sun, 13 Dec 2026 20:30:00 -0300
+
 mainuan-atualizador-recursos (0.4.0) resolute; urgency=medium
 
   * A janela automática só abre para um anúncio publicado explicitamente em

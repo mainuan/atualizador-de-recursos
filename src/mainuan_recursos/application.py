@@ -168,7 +168,8 @@ def main(argv=None):
         window.idle.connect(lambda: QTimer.singleShot(0, app.quit))
     else:
         window.show()
-    QTimer.singleShot(60000 if opts.check else 0, window.reload)
+    # O atraso do --check após o login é do mainuan-recursos-check.timer.
+    QTimer.singleShot(0, window.reload)
     result = app.exec()
     if window.worker is not None:
         window.worker.wait()

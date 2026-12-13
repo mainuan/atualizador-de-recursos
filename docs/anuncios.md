@@ -35,7 +35,7 @@ janela, sem notificação, sem ícone na bandeja e sem roubar o foco.
      `"distro_id"` (ex.: `["mainuan"]`), `"architecture"` (ex.: `["amd64"]`).
      Vazio: todas as versões suportadas.
 4. **Commit changes**. Os computadores veem o anúncio na próxima verificação
-   (cerca de 1 minuto depois do login) ou ao abrir o aplicativo.
+   (de 10 a 20 minutos depois do login) ou ao abrir o aplicativo.
 
 Exemplo completo:
 

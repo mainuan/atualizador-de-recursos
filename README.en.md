@@ -27,7 +27,7 @@ The app reads [`announcements.json`](announcements.json) from this repository's 
 ## Features
 
 - Classic window with **Install New Features**, **Discover What’s New** and **Not Now** (postpones for 24 hours); history and manual check in the menu.
-- One silent check 60 seconds after the KDE login; without an announcement the process exits with no window, notification or tray icon. Nothing is installed automatically; no checks in the Live session; **Show News at Login** in the menu turns the automatic check off.
+- One silent check per session, 10 to 20 minutes after login (user timer `mainuan-recursos-check.timer`); without an announcement the process exits with no window, notification or tray icon. Nothing is installed automatically; no checks in the Live session; **Show News at Login** in the menu turns the automatic check off.
 - Installation through PackageKit with native PolicyKit authorisation; no password capture.
 - Offline: history and cache stay available, installation is blocked.
 - Demo mode with fictitious scenarios.

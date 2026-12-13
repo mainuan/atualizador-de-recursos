@@ -95,7 +95,7 @@ autoriza a transação após o download; não se cria solicitação artificial d
 nativas de origem não confiável permanecem visíveis. O sucesso exige observação
 das versões realmente instaladas.
 
-`--check` aguarda 60 segundos, consulta uma vez e encerra (0.4.0; antes, consultava de hora em hora). Sessão Live ou não
+`--check` consulta uma vez e encerra; o `mainuan-recursos-check.timer` o inicia de 10 a 20 minutos após o login (0.5.0; na 0.4.0, o autostart esperava 60 segundos com a janela já carregada). Sessão Live ou não
 identificada não consulta o GitHub nem oferece instalação. Nunca instala sozinho.
 Histórico, visualização e adiamento de 24 horas são separados do estado instalado.
 O cache em `~/.local/state/mainuan-recursos/` conserva as últimas 50 edições para

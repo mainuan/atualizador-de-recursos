@@ -57,17 +57,17 @@ def main():
         run(dpkg+['--install',str(package)],'instalação na raiz descartável')
         launcher=root/'usr/bin/mainuan-atualizador-recursos'
         desktop=root/'usr/share/applications/org.mainuan.Recursos.desktop'
-        autostart=root/'etc/xdg/autostart/mainuan-recursos.desktop'
+        units=root/'usr/lib/systemd/user'
         icon=root/'usr/share/icons/hicolor/scalable/apps/mainuan-recursos.svg'
         assert launcher.exists() and os.access(launcher,os.X_OK)
         assert 'Exec=mainuan-atualizador-recursos\n' in desktop.read_text()
-        assert 'Exec=mainuan-atualizador-recursos --check\n' in autostart.read_text()
-        assert 'OnlyShowIn=KDE;' in autostart.read_text()
+        assert 'ExecStart=/usr/bin/mainuan-atualizador-recursos --check\n' in (units/'mainuan-recursos-check.service').read_text()
+        assert (units/'graphical-session.target.wants/mainuan-recursos-check.timer').resolve() == (units/'mainuan-recursos-check.timer').resolve()
         assert icon.exists()
         illustration=root/'usr/lib/mainuan-atualizador-recursos/mainuan_recursos/assets/mainuan-novidades.png'
         assert illustration.is_file()
         report['illustration_sha256']=hashlib.sha256(illustration.read_bytes()).hexdigest()
-        run(['desktop-file-validate',str(desktop),str(autostart)],'entradas desktop instaladas válidas')
+        run(['desktop-file-validate',str(desktop)],'entrada desktop instalada válida')
         env=['env','PYTHONDONTWRITEBYTECODE=1','QT_QPA_PLATFORM=offscreen',
              'PYTHONPATH='+str(root/'usr/lib/mainuan-atualizador-recursos')]
         version=run(env+['/usr/bin/python3',str(launcher),'--version'],'entrada manual instalada --version',True)

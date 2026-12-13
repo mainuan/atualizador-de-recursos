@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: hu <https://github.com/mainuan>\n"
@@ -17,17 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-# reviewed: proper name + common noun takes hyphen (AkH), consistent with
-# Mainuan-tartományok/Mainuan-szín
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "Mainuan-újdonságok"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "Újdonságok keresése a munkamenet alatt"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -150,6 +139,12 @@ msgid ""
 msgstr ""
 "Nem sikerült megállapítani a munkamenet típusát. A funkciók lekérdezése és "
 "telepítése le lett tiltva."
+
+# reviewed: proper name + common noun takes hyphen (AkH), consistent with
+# Mainuan-tartományok/Mainuan-szín
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "Mainuan-újdonságok"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1516,3 +1511,6 @@ msgstr "A helyi állapot sérült. Helyreállítás előtt őrizze meg a fájlt.
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "Régi katalógus, vagy a tartalom a sorszám növelése nélkül változott."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "Újdonságok keresése a munkamenet alatt"

@@ -11,7 +11,7 @@ bash tools/stage-package.sh "$STAGING"
 mkdir -p "$STAGING/DEBIAN" dist
 sed -n '/^Package: /,$p' debian/control | sed 's/${misc:Depends}, //g' > "$STAGING/DEBIAN/control"
 printf 'Version: %s\nSection: utils\nPriority: optional\nMaintainer: Mainuan Packaging <openwebosbr@gmail.com>\n' "$VERSION" >> "$STAGING/DEBIAN/control"
-printf '/etc/mainuan/atualizador-recursos.json\n/etc/xdg/autostart/mainuan-recursos.desktop\n' > "$STAGING/DEBIAN/conffiles"
+printf '/etc/mainuan/atualizador-recursos.json\n' > "$STAGING/DEBIAN/conffiles"
 install -m644 debian/copyright "$STAGING/usr/share/doc/$PACKAGE/copyright"
 chmod 0755 "$STAGING"
 dpkg-deb --build --root-owner-group "$STAGING" "dist/${PACKAGE}_${VERSION}_all.deb"

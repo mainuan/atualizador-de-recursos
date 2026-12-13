@@ -1,0 +1,10 @@
+[Unit]
+Description=Mainuan news check, once per session after the login settles
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=10min
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=graphical-session.target
