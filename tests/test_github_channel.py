@@ -432,7 +432,7 @@ original_exec=QApplication.exec
 original_single=QTimer.singleShot
 requested=[]
 def schedule(ms,callback):
-    requested.append(ms)
+    requested.append((ms,callback))
     original_single(ms,callback)
 def execute(app):
     timer=QTimer()
@@ -443,7 +443,7 @@ def execute(app):
             assert w.github_channel is not None and w.github_trial is None
             assert w.install.isEnabled() and w.summary.text()==fixture.message
             assert w.automatic==('--check' in sys.argv)
-            if w.automatic: assert 0 in requested and w.isVisible()
+            if w.automatic: assert (0,w.reload) in requested and w.isVisible()
             print('CANAL_NORMAL_OK')
             timer.stop();app.quit()
     timer.timeout.connect(inspect);timer.start(10)

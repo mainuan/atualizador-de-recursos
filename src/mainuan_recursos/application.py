@@ -58,7 +58,7 @@ def main(argv=None):
     app.setApplicationName('mainuan-atualizador-recursos')
     app.setOrganizationName('Mainuan')
     app.setDesktopFileName('org.mainuan.Recursos')
-    # Fechar a janela (inclusive a aberta pelo autostart) encerra o processo.
+    # Fechar a janela (inclusive a aberta pelo --check) encerra o processo.
     app.setQuitOnLastWindowClosed(True)
     if session != SessionKind.INSTALLED:
         message = (_('Checking for news becomes available after installing Mainuan. The Live session will not be queried.')
@@ -105,7 +105,7 @@ def main(argv=None):
             client = QLocalSocket()
             client.connectToServer(socket_path)
             if client.waitForConnected(1500):
-                # O autostart preserva verificações mesmo se a primeira instância
+                # O --check preserva verificações mesmo se a primeira instância
                 # foi aberta manualmente durante o início da sessão.
                 client.write(b'auto' if opts.check else b'show')
                 client.waitForBytesWritten(1500)
@@ -163,12 +163,11 @@ def main(argv=None):
                 read()
         server.newConnection.connect(connected)
     if opts.check:
-        # Sem anúncio para apresentar, o processo do autostart termina em silêncio.
+        # Sem anúncio para apresentar, o processo do --check termina em silêncio.
         # app.quit pelo laço de eventos, fora do slot da consulta.
         window.idle.connect(lambda: QTimer.singleShot(0, app.quit))
     else:
         window.show()
-    # O atraso do --check após o login é do mainuan-recursos-check.timer.
     QTimer.singleShot(0, window.reload)
     result = app.exec()
     if window.worker is not None:

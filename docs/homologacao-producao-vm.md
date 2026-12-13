@@ -260,21 +260,22 @@ aguardar lock, comunicar impedimento ou exigir novo plano após mudança de esta
 Não contornar lock. Faça também uma operação de pacote de teste no Discover,
 sem iniciar uma atualização geral para fabricar concorrência.
 
-Confira menu, ícone, autostart após login, instância única, temas claros/escuros,
-Blur-Glassy e consumo total com 2 GiB. Uma sessão Live deve impedir autostart e
+Confira menu, ícone, verificação da sessão após login, instância única, temas claros/escuros,
+Blur-Glassy e consumo total com 2 GiB. Uma sessão Live deve impedir verificação da sessão e
 instalação de recursos. Registre separadamente os resultados não executados.
 O serviço HTTPS precisa estar aberto nos ensaios de login ou deve ocorrer falha
-segura de rede; não confundir essa falha com problema de autostart.
+segura de rede; não confundir essa falha com problema de verificação da sessão.
 
-### Menu, autostart e uma instância
+### Menu, verificação da sessão e uma instância
 
 Feche a janela usada com `XDG_STATE_HOME` personalizado. Esses testes devem usar
-o comando normal e o diretório padrão, como o autostart, sem sobrescrever essa
+o comando normal e o diretório padrão, como o temporizador da sessão, sem sobrescrever essa
 variável. Não trate duas configurações XDG diferentes como teste de instância única.
 
 1. Abra pelo menu do Plasma procurando “Mainuan”; confira nome, ícone e janela.
 2. Feche a janela, faça logout/login real no KDE, com o servidor HTTPS em serviço.
-   Espere pelo menos 90 s antes de concluir que a primeira consulta não ocorreu.
+   Espere pelo menos 20 minutos antes de concluir que a primeira consulta não
+   ocorreu, ou adiante-a com `systemctl --user start mainuan-recursos-check.service`.
    Se a novidade já foi vista nesse usuário, a janela pode continuar oculta:
    o processo de sessão e a consulta devem ocorrer mesmo assim.
 3. Consulte os logs de requisições locais e a lista de processos:
@@ -285,7 +286,8 @@ variável. Não trate duas configurações XDG diferentes como teste de instânc
    ```
 
    Desconsidere a linha do próprio `rg`. Registre horário de login e primeira
-   requisição, esperada aproximadamente 60 s após iniciar o processo de sessão.
+   requisição, esperada de 10 a 20 minutos após o login
+   (`systemctl --user list-timers mainuan-recursos-check.timer`).
 4. Abra o menu duas vezes e execute `mainuan-atualizador-recursos` em outro
    terminal. Resultado esperado: mesma janela/PID de sessão, sem duas instâncias
    permanentes, sem operações paralelas nem perda de histórico.
@@ -303,14 +305,14 @@ Live (overlay temporário), a partir do `.deb` copiado:
 ```bash
 sudo apt-get install ./dist/mainuan-atualizador-recursos_0.2.0_all.deb
 mainuan-atualizador-recursos --check
-printf 'Retorno do autostart: %s\n' "$?"
+printf 'Retorno do --check: %s\n' "$?"
 mainuan-atualizador-recursos
 ```
 
 Resultado esperado: `--check` retorna 0 sem janela de novidade; execução manual
 explica a sessão Live e não oferece instalar recursos. Não instalar os três
 recursos nesse teste. Faça logout/login na sessão KDE Live sem reiniciar a VM,
-para preservar o overlay que contém o aplicativo, e confira que o autostart não
+para preservar o overlay que contém o aplicativo, e confira que o temporizador da sessão não
 abre a janela de novidades nem deixa um processo residente do atualizador.
 Se faltarem dependências/ISO apropriada, marque **não executado**, não aprovado.
 

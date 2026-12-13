@@ -6,5 +6,3 @@ PartOf=graphical-session.target
 OnActiveSec=10min
 RandomizedDelaySec=10min
 
-[Install]
-WantedBy=graphical-session.target

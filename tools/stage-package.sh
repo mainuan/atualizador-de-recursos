@@ -10,7 +10,8 @@ install -Dm644 src/mainuan_recursos/assets/mainuan-novidades.png "$DEST/usr/lib/
 install -d "$DEST/usr/share/applications"
 msgfmt --desktop --template=data/org.mainuan.Recursos.desktop.in -d po -o "$DEST/usr/share/applications/org.mainuan.Recursos.desktop"
 chmod 644 "$DEST/usr/share/applications/org.mainuan.Recursos.desktop"
-# Verificação da sessão (--check): temporizador de utilizador, 10 a 20 min após o login.
+# Verificação da sessão (--check): temporizador de usuário, 10 a 20 min após o login,
+# habilitado pelo próprio pacote em graphical-session.target.wants.
 install -Dm644 -t "$DEST/usr/lib/systemd/user" data/systemd/user/mainuan-recursos-check.service data/systemd/user/mainuan-recursos-check.timer
 install -d "$DEST/usr/lib/systemd/user/graphical-session.target.wants"
 ln -s ../mainuan-recursos-check.timer "$DEST/usr/lib/systemd/user/graphical-session.target.wants/mainuan-recursos-check.timer"

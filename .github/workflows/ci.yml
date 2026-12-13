@@ -83,7 +83,9 @@ jobs:
         # Todos os módulos importam com as dependências declaradas.
         python3 -c "import sys; sys.path.insert(0, '/usr/lib/mainuan-atualizador-recursos'); import mainuan_recursos.application, mainuan_recursos.github_channel, mainuan_recursos.packagekit"
         test -f /usr/share/locale/pt_BR/LC_MESSAGES/mainuan-atualizador-recursos.mo
-        test -f /etc/xdg/autostart/mainuan-recursos.desktop
+        test ! -e /etc/xdg/autostart/mainuan-recursos.desktop
+        test -f /usr/lib/systemd/user/mainuan-recursos-check.timer
+        test -L /usr/lib/systemd/user/graphical-session.target.wants/mainuan-recursos-check.timer
 
   auditoria:
     name: Auditoria do pacote Python
