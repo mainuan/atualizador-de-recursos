@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: he <https://github.com/mainuan>\n"
@@ -18,15 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "חדשות Mainuan"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "בדיקת חדשות במהלך ההפעלה"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -141,6 +132,10 @@ msgid ""
 "Could not determine the session type. Querying and installing features have "
 "been disabled."
 msgstr "לא ניתן לקבוע את סוג ההפעלה. שאילתת התכונות והתקנתן הושבתו."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "חדשות Mainuan"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1447,3 +1442,6 @@ msgstr "המצב המקומי פגום. יש לשמור עותק של הקובץ
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "קטלוג ישן או תוכן ששונה בלי להגדיל את הרצף."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "בדיקת חדשות במהלך ההפעלה"

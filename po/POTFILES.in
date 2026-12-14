@@ -14,4 +14,3 @@ src/mainuan_recursos/packages.py
 src/mainuan_recursos/repository.py
 src/mainuan_recursos/state.py
 data/org.mainuan.Recursos.desktop.in
-data/mainuan-recursos-autostart.desktop.in

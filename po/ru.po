@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: ru <https://github.com/mainuan>\n"
@@ -18,15 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
 "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "Новости Mainuan"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "Проверка новостей во время сеанса"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -147,6 +138,10 @@ msgid ""
 "been disabled."
 msgstr ""
 "Не удалось определить тип сеанса. Запрос и установка возможностей отключены."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "Новости Mainuan"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1526,3 +1521,6 @@ msgid "Old catalog or content changed without increasing the sequence."
 msgstr ""
 "Устаревший каталог или содержимое изменено без увеличения номера "
 "последовательности."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "Проверка новостей во время сеанса"

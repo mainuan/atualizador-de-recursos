@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: ar <https://github.com/mainuan>\n"
@@ -16,15 +16,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "أخبار Mainuan"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "يتحقّق من الأخبار أثناء الجلسة"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -139,6 +130,10 @@ msgid ""
 "Could not determine the session type. Querying and installing features have "
 "been disabled."
 msgstr "تعذّر تحديد نوع الجلسة. عُطِّل الاستعلام عن الميزات وتثبيتها."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "أخبار Mainuan"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1448,3 +1443,6 @@ msgstr "الحالة المحلية تالفة. احتفظ بالملف قبل �
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "فهرس قديم أو محتوى تغيّر دون زيادة التسلسل."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "يتحقّق من الأخبار أثناء الجلسة"

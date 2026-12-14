@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: nb <https://github.com/mainuan>\n"
@@ -17,15 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "Mainuan-nyheter"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "Ser etter nyheter under økta"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -146,6 +137,10 @@ msgid ""
 msgstr ""
 "Klarte ikke å fastslå økttypen. Søk etter og installering av funksjoner er "
 "slått av."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "Mainuan-nyheter"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1501,3 +1496,6 @@ msgstr ""
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "Gammel katalog, eller innholdet er endret uten at sekvensen er økt."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "Ser etter nyheter under økta"

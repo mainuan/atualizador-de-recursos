@@ -325,7 +325,6 @@ class EntryTests(unittest.TestCase):
         driver = '''
 import sys
 from unittest.mock import patch
-from PyQt6.QtCore import QTimer
 from test_github_channel import Fixture, SYSTEM
 from mainuan_recursos import application
 from mainuan_recursos.session import SessionKind
@@ -334,7 +333,6 @@ fixture = Fixture()
 fixture.announcement = None if sys.argv[1] == 'none' else {**fixture.announcement, 'enabled': False}
 shown = []
 original_show = Window.show
-original_single = QTimer.singleShot
 def show(self):
     shown.append(True)
     original_show(self)
@@ -343,8 +341,7 @@ with patch.object(application, 'session_kind', return_value=SessionKind.INSTALLE
      patch('mainuan_recursos.gui.system_identity', return_value=SYSTEM), \\
      patch('mainuan_recursos.github_channel.metadata', side_effect=fixture.metadata), \\
      patch('apt.Cache', side_effect=AssertionError('APT sem anúncio')), \\
-     patch.object(Window, 'show', show), \\
-     patch.object(QTimer, 'singleShot', side_effect=lambda ms, callback: original_single(0 if ms == 60000 else ms, callback)):
+     patch.object(Window, 'show', show):
     result = application.main(['--check'])
 print('SAIU', result, len(shown), flush=True)
 '''

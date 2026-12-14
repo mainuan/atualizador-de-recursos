@@ -54,16 +54,17 @@ class InstanceTests(unittest.TestCase):
                 first=launch()
                 endpoint=root/'mainuan-recursos/session.socket'
                 wait_for(endpoint.exists)
+                wait_for(lambda:calls().count('reload')==1)  # --check consulta logo ao iniciar
                 duplicate=subprocess.run(arguments+['--check'],env=env,capture_output=True,text=True,timeout=5)
                 self.assertEqual(duplicate.returncode,0)
                 self.assertEqual(calls().count('constructed'),1)
                 with socket.socket(socket.AF_UNIX) as client:
                     client.connect(str(endpoint));client.sendall(b'sh')
                     time.sleep(.03);client.sendall(b'ow')
-                wait_for(lambda:calls().count('reload')==1)
+                wait_for(lambda:calls().count('reload')==2)
                 manual=subprocess.run(arguments,env=env,capture_output=True,text=True,timeout=5)
                 self.assertEqual(manual.returncode,0)
-                wait_for(lambda:calls().count('reload')==2)
+                wait_for(lambda:calls().count('reload')==3)
                 self.assertEqual(calls().count('constructed'),1)
                 self.assertIsNone(first.poll())
                 first.terminate();first.wait(timeout=5)

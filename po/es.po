@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: es <https://github.com/mainuan>\n"
@@ -17,15 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "Novedades de Mainuan"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "Busca novedades durante la sesión"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -144,6 +135,10 @@ msgid ""
 msgstr ""
 "No se ha podido determinar el tipo de sesión. Se han desactivado la consulta "
 "y la instalación de funciones."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "Novedades de Mainuan"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1536,3 +1531,6 @@ msgstr "El estado local está dañado. Conserve el archivo antes de recuperarlo.
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "Catálogo antiguo o contenido modificado sin incrementar la secuencia."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "Busca novedades durante la sesión"

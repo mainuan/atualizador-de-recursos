@@ -29,7 +29,7 @@ Não substitui o atualizador geral do sistema (APT/Flatpak). Não exige VM, chav
 ## Funcionalidades
 
 - Interface clássica com o beija-flor e os botões **Instalar novidades**, **Conhecer novidades** e **Agora não** (adia o aviso por 24 horas). Histórico, informações técnicas e verificação manual ficam no menu.
-- Uma verificação silenciosa 60 segundos após o login no KDE. Sem anúncio, o processo encerra sem janela, notificação, ícone na bandeja ou roubo de foco. Nada é instalado automaticamente. **Mostrar novidades ao entrar**, no menu, desliga a verificação automática.
+- Uma verificação silenciosa por sessão, de 10 a 20 minutos após o login (temporizador de usuário `mainuan-recursos-check.timer`), quando a sessão já terminou de carregar. Sem anúncio, o processo encerra sem janela, notificação, ícone na bandeja ou roubo de foco. Nada é instalado automaticamente. **Mostrar novidades ao entrar**, no menu, desliga a verificação automática.
 - Não consulta nem instala na sessão Live, nem quando não consegue confirmar uma sessão instalada.
 - Reconhece versões adequadas já instaladas, inclusive por outra ferramenta, sem reinstalar.
 - Instalação pelo PackageKit com autorização nativa do PolicyKit, sem capturar senha.
@@ -52,11 +52,11 @@ A compatibilidade aceita `ID=mainuan`/`VERSION_ID=2027.1` (RC1 ou final, base Ku
 
 ## Instalação
 
-O Atualizador de Recursos já vem instalado na ISO do Mainuan. Para instalar manualmente, baixe `mainuan-atualizador-recursos_0.4.0_all.deb` e `SHA256SUMS` da [última release](https://github.com/mainuan/atualizador-de-recursos/releases/latest) e, na pasta dos dois arquivos:
+O Atualizador de Recursos já vem instalado na ISO do Mainuan. Para instalar manualmente, baixe `mainuan-atualizador-recursos_0.5.0_all.deb` e `SHA256SUMS` da [última release](https://github.com/mainuan/atualizador-de-recursos/releases/latest) e, na pasta dos dois arquivos:
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
-sudo apt install ./mainuan-atualizador-recursos_0.4.0_all.deb
+sudo apt install ./mainuan-atualizador-recursos_0.5.0_all.deb
 ```
 
 O pacote substitui o antigo `feature-update-manager`.
@@ -71,7 +71,7 @@ mainuan-atualizador-recursos
 
 | Opção | Efeito |
 |---|---|
-| `--check` | modo da sessão (usado pelo autostart do KDE): verifica uma vez após 60 s; abre só para um anúncio ativo ainda não apresentado (ou adiado há 24 h) e, sem ele, encerra em silêncio |
+| `--check` | modo da sessão (usado pelo `mainuan-recursos-check.timer`): verifica uma vez; abre só para um anúncio ativo ainda não apresentado (ou adiado há 24 h) e, sem ele, encerra em silêncio |
 | `--demo` | demonstra o fluxo inteiro com catálogo, pacotes e autorização em memória |
 | `--scenario <cenário>` | cenário do `--demo`: `novo`, `visualizado`, `adiado`, `instalado`, `parcial`, `indisponivel`, `incompativel`, `erro` ou `cancelado` |
 | `--test-catalog <arquivo>`, `--test-config <arquivo>` | catálogo e configuração de teste; só com `--demo` |
@@ -119,8 +119,8 @@ po/i18n.sh check-pot && po/i18n.sh validate
 python3 -m compileall -q src bin tools
 QT_QPA_PLATFORM=offscreen PYTHONPATH=src python3 -m unittest discover -s tests -v
 dpkg-buildpackage -us -uc -b        # repete os testes em dh_auto_test
-lintian --fail-on error ../mainuan-atualizador-recursos_0.4.0_all.deb
-python3 tools/audit_python_package.py ../mainuan-atualizador-recursos_0.4.0_all.deb --expected-version 0.4.0
+lintian --fail-on error ../mainuan-atualizador-recursos_0.5.0_all.deb
+python3 tools/audit_python_package.py ../mainuan-atualizador-recursos_0.5.0_all.deb --expected-version 0.5.0
 ```
 
 Para experimentar sem tocar no sistema: `PYTHONPATH=src python3 -m mainuan_recursos --demo`. O script `build-package.sh` gera o pacote em `dist/` sem privilégios administrativos.

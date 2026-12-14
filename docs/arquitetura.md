@@ -77,7 +77,7 @@ A aceitação durável de sequência passou ao repositório, antes do cache e da
 consulta APT; o estado compartilhado entre worker e interface é protegido por
 lock. Falha na leitura dos pacotes conserva o catálogo editorial com instalação
 bloqueada. A validação do estado usa condições explícitas, inclusive com Python
-otimizado. O IPC distingue abertura manual de ativação do autostart e aceita
+otimizado. O IPC distingue abertura manual da verificação da sessão (`--check`) e aceita
 mensagens fragmentadas. Veja [homologacao.md](homologacao.md) para evidências e
 limitações restantes de concorrência/autorizações reais.
 

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mainuan-atualizador-recursos\n"
 "Report-Msgid-Bugs-To: https://github.com/mainuan/atualizador-de-recursos/"
 "issues\n"
-"POT-Creation-Date: 2026-11-19 01:47-0300\n"
+"POT-Creation-Date: 2026-12-13 20:20-0300\n"
 "PO-Revision-Date: 2026-11-16 11:30-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: ko <https://github.com/mainuan>\n"
@@ -17,15 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: data/mainuan-recursos-autostart.desktop.in:3
-#: src/mainuan_recursos/application.py:67
-msgid "Mainuan News"
-msgstr "Mainuan 소식"
-
-#: data/mainuan-recursos-autostart.desktop.in:4
-msgid "Checks for news during the session"
-msgstr "세션 중에 소식 확인"
 
 #: data/org.mainuan.Recursos.desktop.in:3 src/mainuan_recursos/gui.py:47
 msgid "Mainuan Feature Updater"
@@ -143,6 +134,10 @@ msgid ""
 "been disabled."
 msgstr ""
 "세션 유형을 확인할 수 없습니다. 기능 조회 및 설치가 비활성화되었습니다."
+
+#: src/mainuan_recursos/application.py:67
+msgid "Mainuan News"
+msgstr "Mainuan 소식"
 
 #: src/mainuan_recursos/application.py:80
 msgid "Invalid test catalog"
@@ -1478,3 +1473,6 @@ msgstr "로컬 상태가 손상되었습니다. 복구하기 전에 파일을 �
 #: src/mainuan_recursos/state.py:104
 msgid "Old catalog or content changed without increasing the sequence."
 msgstr "카탈로그가 오래되었거나 시퀀스를 늘리지 않고 내용이 변경되었습니다."
+
+#~ msgid "Checks for news during the session"
+#~ msgstr "세션 중에 소식 확인"

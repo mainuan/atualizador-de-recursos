@@ -1,4 +1,4 @@
-.TH MAINUAN-ATUALIZADOR-RECURSOS 1 "19 novembro 2026" "Mainuan 0.4.0" "Comandos do usuário"
+.TH MAINUAN-ATUALIZADOR-RECURSOS 1 "13 dezembro 2026" "Mainuan 0.5.0" "Comandos do usuário"
 .SH NOME
 mainuan-atualizador-recursos \- conheça e receba as novidades oficiais do Mainuan
 .SH SINOPSE
@@ -21,7 +21,8 @@ InstallFiles/PolicyKit. Recusa alterações em outros pacotes. Sem configuraçã
 adicional, sem chaves próprias e com estado separado. Não combina com check/demo.
 .TP
 .B \-\-check
-Verifica uma vez, 60 segundos após o login no KDE. Abre somente para um anúncio
+Verifica uma vez; o temporizador de usuário mainuan-recursos-check.timer o
+inicia de 10 a 20 minutos após o login. Abre somente para um anúncio
 ativo ainda não apresentado (ou adiado há 24 horas); sem anúncio, encerra em
 silêncio. Não consulta na sessão Live nem quando a preferência
 "Mostrar novidades ao entrar" está desligada.

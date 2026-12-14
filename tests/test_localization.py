@@ -284,7 +284,6 @@ class DesktopEntryTests(unittest.TestCase):
         expected = {
             'org.mainuan.Recursos.desktop.in': ('Atualizador de Recursos do Mainuan',
                                                 'Conheça e receba as novidades oficiais do Mainuan'),
-            'mainuan-recursos-autostart.desktop.in': ('Novidades do Mainuan', 'Verifica novidades durante a sessão'),
         }
         with tempfile.TemporaryDirectory() as tmp:
             for template, (name, comment) in expected.items():
